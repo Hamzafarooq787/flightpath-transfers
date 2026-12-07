@@ -8,6 +8,30 @@ if (menuButton && nav) {
   });
 }
 
+// Reveal content as it enters the viewport. Keep it visible if motion is reduced
+// or the browser does not support IntersectionObserver.
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const revealTargets = document.querySelectorAll(
+    '.section-heading, .split-image, .split-copy, .service-grid > *, ' +
+    '.fleet-feature img, .fleet-mini span, .cards > *, .airport-grid > *, ' +
+    '.fleet-grid > *, .contact-grid > *, .booking-layout > *, .cta-band .container > *, ' +
+    '.footer-top > *'
+  );
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      currentObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px 32px 0px' });
+
+  revealTargets.forEach((element, index) => {
+    element.style.setProperty('--reveal-delay', `${(index % 4) * 70}ms`);
+    element.classList.add('will-reveal');
+    observer.observe(element);
+  });
+}
+
 const today = new Date();
 const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 document.querySelectorAll('input[type="date"]').forEach(input => { input.min = localToday; });
