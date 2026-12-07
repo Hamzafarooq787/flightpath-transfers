@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://flightpath-transfers.vercel.app/sitemap.xml
+Sitemap: https://flightpath-transfers-hamzafarooq5060-9321s-projects.vercel.app/sitemap.xml

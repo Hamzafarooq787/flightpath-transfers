@@ -2,7 +2,7 @@ from pathlib import Path
 from html import escape
 
 ROOT = Path(__file__).parent
-DOMAIN = "https://flightpath-transfers.vercel.app"
+DOMAIN = "https://flightpath-transfers-hamzafarooq5060-9321s-projects.vercel.app"
 PHONE = "0333 054 1441"
 TEL = "tel:+443330541441"
 WA = "https://wa.me/443330541441"
